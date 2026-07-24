@@ -12,4 +12,7 @@ workspace/
 *.log
 reasoning_data_synthesis/
 output/
+.venv-repro/
+repro/artifacts/
+repro/cache/
 

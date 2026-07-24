@@ -1,0 +1,23 @@
+name: Reproduction smoke tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "codex/**"
+
+jobs:
+  cpu-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s repro/tests -v
+      - name: Local doctor
+        run: python repro/scripts/doctor.py --profile local
+      - name: Shell syntax
+        run: bash -n RL/my_script/scripts/run_virtual_tool_repro_8b.sh

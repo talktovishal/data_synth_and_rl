@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "raw/train.json": {
+      "rows": 36898,
+      "sha256": "4dfff3ab5517d927bbf02d7ff028ba39a9d999aca588ba9493d5e4a4d28761f1"
+    },
+    "raw/val.json": {
+      "rows": 503,
+      "sha256": "1df3ee409dc9ceefb45388a0419ef634e9994219371ef81eb4994028c6a4f41b"
+    },
+    "trainer/train.parquet": {
+      "rows": 36898,
+      "sha256": "9bb8576d3b0f0683870a6ca2f8ad6e3b0d2cac052ff0f20ce6b44820e1ba26fb"
+    },
+    "trainer/val.parquet": {
+      "rows": 503,
+      "sha256": "0f81118b56eba9c6d5db29a2b6f63f7b9ed87e5eb5cb11443fff8bb42f8e6a82"
+    }
+  },
+  "rejected": {},
+  "repository": {
+    "git_commit": "760825ccab31c6383ea6bc51e0594141a27905ce",
+    "git_dirty": true,
+    "preparation_script_sha256": "24acc839d3247f9a431e82ae0fbeb722ce35c1182c26e339a60bcf4744114c8f"
+  },
+  "schema_version": 1,
+  "source": {
+    "filename": "agenticqwen_synthetic_data.parquet",
+    "kind": "huggingface",
+    "repo_id": "alibaba-pai/AgenticQwen-Data",
+    "requested_revision": "main",
+    "resolved_revision": "9e41491b398ef8e714e5729d1b6de6cd9501350a",
+    "sha256": "044648e2ffbed9b50029b165bce6585fb13c8e940feefdfcbc37a5c25d2a0b53"
+  },
+  "split": {
+    "algorithm": "group by released id; sort groups by sha256(seed + NUL + released id); add complete groups to validation until at least val_size rows",
+    "max_train": null,
+    "requested_val_size": 500,
+    "seed": 20260723,
+    "train_membership_sha256": "0625dbd5efb0ab707e3dfa89976ff5048dc42af0de2f63daf9e87d247d1ad925",
+    "train_rows": 36898,
+    "train_source_groups": 4717,
+    "validation_membership_sha256": "c707c284b410661c0f1f0fa8fee5fe3a669a47758562b7e716f19a8589715f19",
+    "validation_rows": 503,
+    "validation_source_groups": 65
+  }
+}
