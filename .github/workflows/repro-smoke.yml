@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Unit tests
         run: python -m unittest discover -s repro/tests -v
+      - name: Compile tutorial and reproduction helpers
+        run: python -m compileall -q repro tutorial
       - name: Local doctor
         run: python repro/scripts/doctor.py --profile local
       - name: Shell syntax

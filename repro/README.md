@@ -1,5 +1,9 @@
 # AgenticQwen Qwen3-8B controlled reproduction
 
+New to agentic RL? Follow the guided [`../tutorial/`](../tutorial/README.md)
+course first. This document is the compact operator runbook; the tutorial
+explains why each stage exists and walks through the important code.
+
 This directory turns the public AgenticQwen release into an auditable experiment:
 
 1. start from the untouched `Qwen/Qwen3-8B` checkpoint;

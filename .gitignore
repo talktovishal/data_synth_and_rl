@@ -15,4 +15,5 @@ output/
 .venv-repro/
 repro/artifacts/
 repro/cache/
+tutorial/my_learning_log.md
 

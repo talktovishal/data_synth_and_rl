@@ -24,6 +24,11 @@ The reproduction path is intentionally scoped to the public artifacts. It tests
 whether the released method produces a measurable improvement; it does not claim
 to reconstruct the paper's unreleased data or exact three-round flywheel.
 
+For a beginner-friendly, learn-by-building treatment, start with the
+[`tutorial/`](tutorial/README.md) curriculum. It explains the experimental goal,
+data, agent environment, reward, GRPO, infrastructure, evaluation, and failure
+analysis while using this repository's runnable reproduction as the lab.
+
 This repo focuses on the **agentic RL** pipeline: the model interacts with simulated users and virtual tool environments targeting real-world scenarios (e.g., booking flights, managing accounts), and receives rewards from rubric-based evaluators.
 
 **Data generation with behavior trees.**  The data synthesis module can directly generate multi-branch behavior-tree-structured tasks from persona backgrounds (no linear-solution initialization is required). This differs from the paper's iterative data flywheel, where linear workflows are gradually expanded into behavior trees over multiple RL rounds. We make this simplification for ease of use. If you want to replicate the flywheel and expand an existing workflow into a richer behavior tree, pass the workflow via the `normal_workflow` field in `seed_info` (see [`graph/virtual_tools.py` L53-56](tool_use_data_synthesis/graph/virtual_tools.py)).
