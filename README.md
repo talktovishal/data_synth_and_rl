@@ -12,6 +12,23 @@
 
 This repository contains the **agentic RL** data synthesis and training code for **AgenticQwen**, a family of small agentic language models built on Qwen backbones. 
 
+## Reproducible Qwen3-8B baseline
+
+This fork adds a controlled, base-model-to-agentic-RL reproduction path under
+[`repro/`](repro/README.md). It starts explicitly from `Qwen/Qwen3-8B`, creates a
+deterministic train/validation split from the released AgenticQwen dataset, runs
+the same frozen validation before and after GRPO, saves generated trajectories,
+and records the code, data, model, environment, and GPU metadata for each run.
+
+The reproduction path is intentionally scoped to the public artifacts. It tests
+whether the released method produces a measurable improvement; it does not claim
+to reconstruct the paper's unreleased data or exact three-round flywheel.
+
+For a beginner-friendly, learn-by-building treatment, start with the
+[`tutorial/`](tutorial/README.md) curriculum. It explains the experimental goal,
+data, agent environment, reward, GRPO, infrastructure, evaluation, and failure
+analysis while using this repository's runnable reproduction as the lab.
+
 This repo focuses on the **agentic RL** pipeline: the model interacts with simulated users and virtual tool environments targeting real-world scenarios (e.g., booking flights, managing accounts), and receives rewards from rubric-based evaluators.
 
 **Data generation with behavior trees.**  The data synthesis module can directly generate multi-branch behavior-tree-structured tasks from persona backgrounds (no linear-solution initialization is required). This differs from the paper's iterative data flywheel, where linear workflows are gradually expanded into behavior trees over multiple RL rounds. We make this simplification for ease of use. If you want to replicate the flywheel and expand an existing workflow into a richer behavior tree, pass the workflow via the `normal_workflow` field in `seed_info` (see [`graph/virtual_tools.py` L53-56](tool_use_data_synthesis/graph/virtual_tools.py)).
